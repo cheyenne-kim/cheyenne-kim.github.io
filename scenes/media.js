@@ -226,12 +226,6 @@ catalog.innerHTML=`
 
 
 `;
-const films=Array.from(catalog.content.querySelectorAll('.video-item'),item=>[
- item.querySelector('[data-preview]').dataset.preview,
- item.querySelector('.video-title').textContent,
- item.querySelector('.video-info')
-]);
-
 // Keep the poster and external player usable without an embeddable origin.
 function preview(host,id,title){
  const url='https://www.youtube.com/watch?v='+id;

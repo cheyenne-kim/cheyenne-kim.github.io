@@ -33,7 +33,7 @@ const content={
  'About me':personalPage(),
  Bookshelf:'',
  Projects:projects,
- Films:'<div class="player"></div><div class="film-details" aria-live="polite"></div><div class="list">'+films.map(([id,name])=>'<button data-film="'+id+'">▶ '+name+'</button>').join('')+'<button data-app="Portfolio" data-view="video">Complete portfolio →</button></div>',
+ Films:null, // Shortcut to the portfolio's film tab.
  'Data Lab':`<div class="filters lab-tabs" role="group" aria-label="Case studies">${studies.map((study,i)=>`<button data-job="${i}">${study.short}</button>`).join('')}</div>
  <article class="study"></article>
  <a href="work.html">Experience ↗</a> · <button data-app="Résumé">Résumé →</button>`,
@@ -66,9 +66,10 @@ function move(win,x,y){
  win.style.top=Math.max(0,Math.min(main.clientHeight-win.offsetHeight-8,y))+'px';
 }
 function launch(name){
- if(name==='Photos'){
+ if(name==='Photos'||name==='Films'){
+  const tab=name==='Photos'?'photo':'video';
   launch('Portfolio');
-  windows.get('Portfolio').querySelector('[data-tab="photo"]').click();
+  windows.get('Portfolio').querySelector('[data-tab="'+tab+'"]').click();
   return;
  }
  if(windows.has(name)){
@@ -84,7 +85,7 @@ function launch(name){
  windows.set(name,win);
  win.dataset.name=name;
  const bar=win.querySelector('.bar'),body=win.querySelector('.content');
- const pose=({'About me':'idle',Films:'camera','Data Lab':'laptop',Terminal:'laptop',Projects:'laptop'})[name];
+ const pose=({'About me':'idle',Portfolio:'camera','Data Lab':'laptop',Terminal:'laptop',Projects:'laptop'})[name];
  if(pose) bar.insertAdjacentHTML('afterbegin',portrait(pose));
  bar.querySelector('span').textContent=name==='Welcome'?'Opening titles':name;
  body.innerHTML=content[name];
@@ -169,29 +170,6 @@ function launch(name){
   });
   options[0].click();
  }
- if(name==='Films'){
-  body.classList.add('cinema');
-  const buttons=[...body.querySelectorAll('[data-film]')];
-  buttons.forEach(btn=>{
-   const still=new Image();
-   still.alt='';
-   still.loading='lazy';
-   still.src='https://i.ytimg.com/vi/'+btn.dataset.film+'/mqdefault.jpg';
-   still.onerror=()=>still.remove();
-   btn.prepend(still);
-  });
-  function choose(btn,play){
-   buttons.forEach(b=>b.classList.toggle('selected',b===btn));
-   const player=body.querySelector('.player');
-   const [id,title,info]=films.find(([id])=>id===btn.dataset.film);
-   body.querySelector('.film-details').replaceChildren(info.cloneNode(true));
-   preview(player,id,title);
-   if(play && /^https?:$/.test(location.protocol))player.querySelector('button').click();
-   body.scrollTop=0;
-  }
-  buttons.forEach(btn=>btn.onclick=()=>choose(btn,true));
-  choose(buttons[0],false);
- }
  if(name==='Terminal'){
   body.classList.add('terminal');
   const input=body.querySelector('input'),log=body.querySelector('pre');
@@ -226,9 +204,6 @@ document.addEventListener('click',e=>{
  const app=e.target.closest('[data-app]');
  if(app){
   const {app:name,view}=app.dataset;
-  if(name==='Portfolio'){
-   windows.get('Films')?.querySelectorAll('iframe').forEach(frame=>frame.replaceWith(frame.posterButton));
-  }
   launch(name);
   if(view)windows.get(name).selectView(view);
  }
