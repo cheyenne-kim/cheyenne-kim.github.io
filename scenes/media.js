@@ -165,7 +165,7 @@ catalog.innerHTML=`
       <div class="tab-panel" id="tab-web">
         <div class="web-project-grid">
           <article class="web-project-card compass">
-            <div class="web-project-top"><span>CIS 5500 · Team project</span><span>Screenshot tour</span></div>
+            <div class="web-project-top"><span>CIS 5500 · Team project</span></div>
             <h2>Airbnb Compass</h2>
             <div class="compass-layout">
               <div>
@@ -174,7 +174,7 @@ catalog.innerHTML=`
                 <ul class="web-project-tags"><li>React</li><li>SQL</li><li>React Leaflet</li></ul>
               </div>
               <figure aria-live="polite">
-                <div class="compass-frame"><img src="scenes/compass-slide.png" loading="lazy" alt=""></div>
+                <a class="compass-frame" target="_blank" rel="noopener"><img loading="lazy" alt="">View full size ↗</a>
                 <figcaption></figcaption>
               </figure>
             </div>
@@ -378,34 +378,28 @@ const webStudies=[
  ['How do you keep nine periods of history in context?','I organized timelines, vocabulary and practice questions by period so students can move from an event to its wider context.',
   'Explore the timeline',['1754','1800','1848'],['French and Indian War begins','Jefferson wins the presidential election','Seneca Falls Convention']]
 ];
-// Frame each screenshot directly from the supplied 1280 × 720 slide.
-// Coordinates are the top left corner, width, height and rotation in degrees.
 const compassViews=[
- ['Overview',25,202,564,387,0,'The home page brings neighborhood comparisons, host analysis, market discovery and listing search together.'],
- ['Neighborhoods',954,63,297,204,5.5,'Compare nightly prices and guest ratings across neighborhoods to see where highly rated stays cost less.'],
- ['Hosts',681,269.2,240,175,7.25,'Compare Superhosts with other hosts, then explore individual host profiles and their guest reviews.'],
- ['Discovery',654,65,262,197,-5.9,'The dashboard highlights overlooked stays and listings gaining attention from recent guest reviews.'],
- ['Search',916,336,297,203,-8.5,'Narrow the results by city, neighborhood, room type and nightly budget, then compare matching listings.']
+ ['Overview','home','The home page brings neighborhood comparisons, host analysis, market discovery and listing search together.'],
+ ['Neighborhoods','neighborhoods','Compare nightly prices and guest ratings across neighborhoods to see where highly rated stays cost less.'],
+ ['Hosts','hosts','Compare Superhosts with other hosts, then explore individual host profiles and their guest reviews.'],
+ ['Discovery','dashboard','The dashboard highlights overlooked stays and listings gaining attention from recent guest reviews.'],
+ ['Search','search','Narrow the results by city, neighborhood, room type and nightly budget, then compare matching listings.']
 ];
 function setupCompass(card){
  const choices=card.querySelector('.compass-choices');
  const image=card.querySelector('img');
- compassViews.forEach(([name,x,y,width,height,angle,caption],i)=>{
+ compassViews.forEach(([name,file,caption])=>{
   const button=document.createElement('button');
-  const thumb=image.parentElement.cloneNode(true);
-  thumb.setAttribute('aria-hidden','true');
-  const shot=thumb.querySelector('img');
-  shot.alt='';
-  thumb.style.aspectRatio=width+' / '+height;
-  shot.style.width=128000/width+'%';
-  shot.style.transform='rotate('+(-angle)+'deg) translate('+(-100*x/1280)+'%,'+(-100*y/720)+'%)';
+  const thumb=new Image();
+  thumb.alt='';
+  thumb.loading='lazy';
+  thumb.src='scenes/compass/'+file+'.png?v=2';
   button.append(thumb,name);
   button.onclick=event=>{
    for(const item of choices.children)item.setAttribute('aria-pressed',item===button);
-   image.parentElement.style.aspectRatio=thumb.style.aspectRatio;
    image.alt='Airbnb Compass – '+name;
-   image.style.width=shot.style.width;
-   image.style.transform=shot.style.transform;
+   image.src=thumb.src;
+   image.parentElement.href=thumb.src;
    card.querySelector('figcaption').textContent=caption;
    if(event.isTrusted && window.innerWidth<=760) card.querySelector("figure").scrollIntoView({block:"center"});
   };

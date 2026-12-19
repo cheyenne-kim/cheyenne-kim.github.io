@@ -300,16 +300,19 @@ section[data-name="Data Lab"]{width:min(1020px,92vw)}
  .dashboard{padding:12px}
 }
 
-/* Desktop keeps two columns of four shortcuts around the welcome window. */
+/* Desktop keeps two columns of shortcuts around the welcome window. */
 @media(min-width:761px){
- #icons{grid-template-rows:repeat(4,minmax(0,1fr));inset:3%}
- #icons svg{width:min(7vw,13dvh)}
+ #icons{grid-template-rows:repeat(5,minmax(0,1fr));inset:3%}
+ #icons svg{width:min(7vw,11dvh)}
  #icons span{font-size:clamp(17px,1.55vw,24px)}
 }
 @media(max-width:760px){
- #icons{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #icons{grid-template-columns:repeat(20,minmax(0,1fr))}
+ #icons button{grid-column:span 4}
+ #icons button:nth-child(n+6){grid-column:span 5}
+ #icons svg{width:min(14vw,9vh)}
  #icons button{width:100%;min-width:0}
- #icons span{font-size:clamp(14px,4.3vw,18px);padding:2px 3px}
+ #icons span{font-size:clamp(14px,4.1vw,18px);padding:2px 3px;white-space:nowrap}
 }
 @media(max-height:480px) and (min-width:761px){
  #icons svg{width:9dvh}
@@ -362,11 +365,11 @@ section[data-name="Data Lab"]{width:min(1020px,92vw)}
 .compass{grid-column:1/-1;padding:clamp(12px,2vw,24px)}
 .compass-layout{display:grid;grid-template-columns:2fr 3fr;gap:24px;align-items:start}
 .compass figure{margin:10px 0 0;min-width:0}
-.compass-frame{position:relative;overflow:hidden;aspect-ratio:1.47;border:2px solid var(--ink);border-radius:5px;background:#f3f6fa}
-.compass-frame img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
+.compass-frame{display:block;font-size:18px;text-align:right;color:#85384f}
+.compass-frame img{display:block;width:100%;border:2px solid var(--ink);border-radius:5px;margin-bottom:6px;cursor:zoom-in}
 .compass figcaption{font:15px/1.45 system-ui,sans-serif;margin-top:10px}
 .compass-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
-.compass-choices .compass-frame{margin-bottom:6px;border:0}
+.compass-choices img{display:block;width:100%;aspect-ratio:1.3;object-fit:contain;object-position:top;background:#f5f7fa;border-radius:3px;margin-bottom:6px}
 @media(max-width:760px){.compass-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .compass-choices button{border:1px solid;border-radius:4px;padding:5px;font-size:clamp(16px,1.6vw,20px)}
 .compass-choices button:hover{background:#f9d9d4}

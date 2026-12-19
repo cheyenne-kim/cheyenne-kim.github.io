@@ -1,6 +1,11 @@
 const $=s=>document.querySelector(s);
 const main=$('main'), menu=$('nav'), dock=$('footer');
 const icons={
+ 'Web Apps':`<rect x="2" y="4" width="32" height="25" rx="2" fill="#fff1d7"/>
+ <path fill="#ed97ae" d="M2 6q0-2 2-2h28q2 0 2 2v5H2z"/>
+ <path d="M5 7.5h2m2 0h2m2 0h2m6 0h10"/>
+ <path fill="none" stroke-width="2" d="M13 16l-5 4 5 4m10-8 5 4-5 4"/>
+ <path stroke="#9a4261" stroke-width="2" d="M20 14l-4 12"/>`,
  'Data Lab':'<path fill="#e4a1b7" d="M5 6h26v19H5z"/><path fill="#513754" d="M8 9h20v13H8z"/><path d="M5 25h26l3 4H2z"/><path stroke="#ffbca4" stroke-width="3" d="M12 20v-4m6 4v-7m6 7V10"/>',
  Films:'<path fill="#e78d9e" d="M5 16h26v13H5z"/><path d="M5 16v-5l24-7 1 5zM5 16h26v4H5z"/><path d="M9 15l3-6m5 4 3-6m4 4 3-6M9 20l4-4m4 4 4-4m4 4 4-4"/><path fill="#fff4d6" stroke="none" d="M16 21v7l6-4z"/>',
  Photos:'<path d="M2 6l22-3 3 22-22 3z"/><g transform="rotate(9 20 16)"><path d="M9 5h22v24H9z"/><path fill="#bc98ba" d="M12 8h16v15H12z"/><path fill="#855879" stroke="none" d="M12 21l7-10 9 10v2H12z"/><path fill="white" stroke="none" d="M15 17l4-6 5 6-5-2z"/></g>',
@@ -38,6 +43,7 @@ const content={
  <article class="study"></article>
  <a href="work.html">Experience ↗</a> · <button data-app="Résumé">Résumé →</button>`,
  Terminal:'<pre>CheyenneOS v1.0\nType help for commands.</pre><form>ck ~ $ <input aria-label="Terminal command" autocomplete="off" spellcheck="false"></form>'+projects,
+ 'Web Apps':null,
  Photos:null, // Shortcut to the portfolio's photography tab.
  'Résumé':'<h2>Cheyenne Kim</h2><p>Data Analyst II, Medical Economics at Centene. Previously a Full-Stack Software Engineer in Asset Management at Goldman Sachs.</p><p>University of Pennsylvania • M.S.E. in Data Science<br>Duke • Computer Science, with minors in Cinematic Arts and Visual Media Studies</p><a class="action" href="Cheyenne_Kim_Resume.pdf">Open résumé ↗</a> <a href="Cheyenne_Kim_Resume.docx" download>Word file ↓</a>',
  Mail:'<h2>Get in touch</h2><a href="mailto:00cheyennekim@gmail.com">00cheyennekim@gmail.com</a><div class="list"><a href="https://linkedin.com/in/cheyenne-kim-069908174">LinkedIn ↗</a><a href="https://github.com/cheyenne-kim">GitHub ↗</a><a href="https://instagram.com/cykimfilm">Instagram ↗</a></div>',
@@ -45,7 +51,7 @@ const content={
 };
 icons.Bookshelf=littleBooks;
 icons['About me']='<path fill="#ffddba" d="M3 4h30v25H3z"/><image href="scenes/ck-idle.svg" x="7" y="5" width="22" height="22"/>';
-const desktopOrder=['Data Lab','Films','Photos','Terminal','About me','Résumé','Bookshelf','Mail'];
+const desktopOrder=['Data Lab','Films','Photos','Terminal','Web Apps','About me','Résumé','Bookshelf','Mail'];
 for(const name of desktopOrder){
  const icon=icons[name];
  $('#icons').insertAdjacentHTML('beforeend','<button data-app="'+name+'">'+svg(icon)+'<span>'+name+'</span></button>');
@@ -66,8 +72,8 @@ function move(win,x,y){
  win.style.top=Math.max(0,Math.min(main.clientHeight-win.offsetHeight-8,y))+'px';
 }
 function launch(name){
- if(name==='Photos'||name==='Films'){
-  const tab=name==='Photos'?'photo':'video';
+ const tab={Photos:'photo',Films:'video','Web Apps':'web'}[name];
+ if(tab){
   launch('Portfolio');
   windows.get('Portfolio').querySelector('[data-tab="'+tab+'"]').click();
   return;
