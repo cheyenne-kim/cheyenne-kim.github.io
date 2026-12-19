@@ -172,13 +172,13 @@ catalog.innerHTML=`
                 <p><strong>Is a higher nightly rate worth it?</strong></p>
                 <p>My team built Airbnb Compass to help travelers compare a stay with nearby alternatives. We analyzed more than 250,000 listings and 5 million reviews across 10 cities, connecting nightly prices with guest ratings and host performance.</p>
                 <ul class="web-project-tags"><li>React</li><li>SQL</li><li>React Leaflet</li></ul>
-                <div class="compass-choices" role="group" aria-label="Choose a screenshot"></div>
               </div>
               <figure aria-live="polite">
                 <div class="compass-frame"><img src="scenes/compass-slide.png" loading="lazy" alt=""></div>
                 <figcaption></figcaption>
               </figure>
             </div>
+                <div class="compass-choices" role="group" aria-label="Choose a screenshot"></div>
           </article>
 
           <article class="web-project-card">
@@ -392,14 +392,22 @@ function setupCompass(card){
  const image=card.querySelector('img');
  compassViews.forEach(([name,x,y,width,height,angle,caption],i)=>{
   const button=document.createElement('button');
-  button.textContent=String(i+1).padStart(2,'0')+'  '+name;
-  button.onclick=()=>{
+  const thumb=image.parentElement.cloneNode(true);
+  thumb.setAttribute('aria-hidden','true');
+  const shot=thumb.querySelector('img');
+  shot.alt='';
+  thumb.style.aspectRatio=width+' / '+height;
+  shot.style.width=128000/width+'%';
+  shot.style.transform='rotate('+(-angle)+'deg) translate('+(-100*x/1280)+'%,'+(-100*y/720)+'%)';
+  button.append(thumb,name);
+  button.onclick=event=>{
    for(const item of choices.children)item.setAttribute('aria-pressed',item===button);
-   image.parentElement.style.aspectRatio=width+' / '+height;
+   image.parentElement.style.aspectRatio=thumb.style.aspectRatio;
    image.alt='Airbnb Compass – '+name;
-   image.style.width=128000/width+'%';
-   image.style.transform='rotate('+(-angle)+'deg) translate('+(-100*x/1280)+'%,'+(-100*y/720)+'%)';
+   image.style.width=shot.style.width;
+   image.style.transform=shot.style.transform;
    card.querySelector('figcaption').textContent=caption;
+   if(event.isTrusted && window.innerWidth<=760) card.querySelector("figure").scrollIntoView({block:"center"});
   };
   choices.append(button);
  });

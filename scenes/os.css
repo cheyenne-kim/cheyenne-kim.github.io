@@ -365,8 +365,10 @@ section[data-name="Data Lab"]{width:min(1020px,92vw)}
 .compass-frame{position:relative;overflow:hidden;aspect-ratio:1.47;border:2px solid var(--ink);border-radius:5px;background:#f3f6fa}
 .compass-frame img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
 .compass figcaption{font:15px/1.45 system-ui,sans-serif;margin-top:10px}
-.compass-choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.compass-choices button{border:1px solid;border-radius:4px;padding:6px 9px;font-size:19px}
+.compass-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
+.compass-choices .compass-frame{margin-bottom:6px;border:0}
+@media(max-width:760px){.compass-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.compass-choices button{border:1px solid;border-radius:4px;padding:5px;font-size:clamp(16px,1.6vw,20px)}
 .compass-choices button:hover{background:#f9d9d4}
 .compass-choices button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 @media(max-width:850px){.compass-layout{grid-template-columns:1fr;gap:4px}}
