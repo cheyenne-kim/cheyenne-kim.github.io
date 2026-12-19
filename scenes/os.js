@@ -28,7 +28,6 @@ const projects=`<div class="list">
 <a href="https://cheyenne-kim.github.io/apush-study-guide/apush-study.html">AP US History ↗</a>
 <a href="https://cascadefitnessproject.github.io">Cascade Fitness Project ↗</a>
 <button data-app="Data Lab">Data Lab →</button><button data-app="Films">Film archive →</button></div>`;
-const photos=COLLECTIONS.map(col=>col.photos[0]);
 const content={
  Welcome:'<button class="pug" aria-label="Wake the pug">'+pug+'</button><div class="slate">'+camera+'</div><h1>Cheyenne Kim</h1><p style="text-wrap: balance">I build software and tell stories with data, film and photography.</p><button class="action" data-app="Projects">Explore projects →</button><button class="action secondary" data-app="About me">About me</button><div class="leader" aria-hidden="true"></div>',
  'About me':personalPage(),
@@ -39,7 +38,7 @@ const content={
  <article class="study"></article>
  <a href="work.html">Experience ↗</a> · <button data-app="Résumé">Résumé →</button>`,
  Terminal:'<pre>CheyenneOS v1.0\nType help for commands.</pre><form>ck ~ $ <input aria-label="Terminal command" autocomplete="off" spellcheck="false"></form>'+projects,
- Photos:'<img class="photo" alt=""><p class="album-name" aria-live="polite"></p><button class="action" data-step="-1">←</button><button class="action" data-step="1">→</button> <button data-app="Portfolio" data-view="photo">Portfolio galleries →</button>'+pixiesetLink,
+ Photos:null, // Shortcut to the portfolio's photography tab.
  'Résumé':'<h2>Cheyenne Kim</h2><p>Data Analyst II, Medical Economics at Centene. Previously a Full-Stack Software Engineer in Asset Management at Goldman Sachs.</p><p>University of Pennsylvania • M.S.E. in Data Science<br>Duke • Computer Science, with minors in Cinematic Arts and Visual Media Studies</p><a class="action" href="Cheyenne_Kim_Resume.pdf">Open résumé ↗</a> <a href="Cheyenne_Kim_Resume.docx" download>Word file ↓</a>',
  Mail:'<h2>Get in touch</h2><a href="mailto:00cheyennekim@gmail.com">00cheyennekim@gmail.com</a><div class="list"><a href="https://linkedin.com/in/cheyenne-kim-069908174">LinkedIn ↗</a><a href="https://github.com/cheyenne-kim">GitHub ↗</a><a href="https://instagram.com/cykimfilm">Instagram ↗</a></div>',
  Help:'<h2>CheyenneOS</h2><p>Click an icon to open it. Drag a title bar to move a window. Use − to minimize, □ to expand and × to close.</p><p>Find minimized windows at the bottom. Choose File to reopen any app.</p>'
@@ -67,6 +66,11 @@ function move(win,x,y){
  win.style.top=Math.max(0,Math.min(main.clientHeight-win.offsetHeight-8,y))+'px';
 }
 function launch(name){
+ if(name==='Photos'){
+  launch('Portfolio');
+  windows.get('Portfolio').querySelector('[data-tab="photo"]').click();
+  return;
+ }
  if(windows.has(name)){
   const win=windows.get(name);
   win.hidden=false;
@@ -80,7 +84,7 @@ function launch(name){
  windows.set(name,win);
  win.dataset.name=name;
  const bar=win.querySelector('.bar'),body=win.querySelector('.content');
- const pose=({'About me':'idle',Photos:'camera',Films:'camera','Data Lab':'laptop',Terminal:'laptop',Projects:'laptop'})[name];
+ const pose=({'About me':'idle',Films:'camera','Data Lab':'laptop',Terminal:'laptop',Projects:'laptop'})[name];
  if(pose) bar.insertAdjacentHTML('afterbegin',portrait(pose));
  bar.querySelector('span').textContent=name==='Welcome'?'Opening titles':name;
  body.innerHTML=content[name];
@@ -187,26 +191,6 @@ function launch(name){
   }
   buttons.forEach(btn=>btn.onclick=()=>choose(btn,true));
   choose(buttons[0],false);
- }
- if(name==='Photos'){
-  let i=0;
-  const img=body.querySelector('img');
-  const cover=document.createElement('button');
-  cover.className='album-cover';
-  img.replaceWith(cover);
-  cover.append(img);
-  cover.onclick=()=>openGallery(i,0,cover);
-  function showCover(){
-   img.src=photos[i];
-   img.alt=COLLECTIONS[i].name;
-   cover.setAttribute('aria-label','Open '+img.alt);
-   body.querySelector('.album-name').textContent=COLLECTIONS[i].name+'  ·  '+(i+1)+' / '+photos.length;
-  }
-  showCover();
-  body.querySelectorAll('[data-step]').forEach(btn=>btn.onclick=()=>{
-   i=(i+Number(btn.dataset.step)+photos.length)%photos.length;
-   showCover();
-  });
  }
  if(name==='Terminal'){
   body.classList.add('terminal');
