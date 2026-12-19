@@ -1,72 +1,57 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Work — Cheyenne Kim</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-</head>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experience — Cheyenne Kim</title>
+<link rel="stylesheet" href="scenes/os.css?v=studio-9">
+<script defer src="scenes/media.js?v=studio-7"></script>
+<script defer src="scenes/gallery.js?v=studio-7"></script>
+<link rel="icon" href="scenes/ck-idle.svg">
+<script defer src="scenes/personal.js?v=2"></script>
+<script defer src="scenes/os.js?v=studio-10"></script></head>
 <body>
-
-  <!-- Page loader -->
-  <div id="loader">
-    <span class="loader-logo">CK</span>
-    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
-  </div>
-
-  <!-- Cursor -->
-  <div id="cursor"></div>
-  <div id="cursor-ring"></div>
-
-  <div class="grain"></div>
-
-  <nav id="nav">
-    <a href="index.html" class="nav-logo">CK</a>
-    <ul class="nav-links">
-      <li><a href="work.html" class="nav-active">Work</a></li>
-      <li><a href="portfolio.html">Portfolio</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- Page header -->
-  <header class="page-header">
-    <div class="hero-frame">
-      <span></span><span></span><span></span><span></span>
-    </div>
-    <div class="page-header-content">
-      <p class="hero-eyebrow">Experience</p>
-      <h1><span class="scramble" data-value="Work">Work</span></h1>
-    </div>
-  </header>
-
-  <!-- Production — Work Experience -->
-  <section id="work">
-    <div class="container">
-
-      <!-- Education callout -->
-      <div class="work-education">
+<header><button data-app="Welcome" class="logo">◉ CK</button><b>CheyenneOS</b>
+<button data-menu="File">File</button><button data-menu="View">View</button><button data-app="Help">Help</button>
+<button data-app="Portfolio" data-view="video">Portfolio</button><a href="work.html">Work</a><time></time></header>
+<nav hidden></nav><main>
+<div class="finder" aria-hidden="true">
+ <span class="stock">35 MM &nbsp; / &nbsp; 24 FPS</span>
+ <span class="counter">CK &nbsp; 01 &nbsp; ▸</span>
+</div>
+<div id="icons"></div></main>
+<footer></footer>
+<template><section>
+<div class="bar"><span></span><button title="Minimize" aria-label="Minimize">−</button><button title="Maximize" aria-label="Maximize">□</button><button title="Close" aria-label="Close">×</button></div>
+<div class="content"></div>
+</section></template>
+<template id="page" data-title="Experience">
+<div class="work-education">
         <div class="work-edu-item">
           <span class="work-edu-label">Education</span>
           <span class="work-edu-school">University of Pennsylvania</span>
-          <span class="work-edu-degree">Masters of Science in Engineering, Data Science · Expected 2026</span>
+          <span class="work-edu-degree">Master of Science in Engineering, Data Science · December 2026</span>
         </div>
         <div class="work-edu-divider"></div>
         <div class="work-edu-item">
           <span class="work-edu-label">Education</span>
           <span class="work-edu-school">Duke University</span>
-          <span class="work-edu-degree">Bachelor of Science, Computer Science &amp; Cinematic Arts · 2022</span>
+          <span class="work-edu-degree">Bachelor of Science, Computer Science · Minors in Cinematic Arts and Visual Media Studies · 2022</span>
         </div>
       </div>
 
       <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-meta"><span class="timeline-date">Jul 2026 — Present</span></div>
+          <div class="timeline-content">
+            <h3>Data Analyst II, Medical Economics</h3>
+            <p class="timeline-company">Centene Corporation</p>
+            <p class="timeline-desc">I analyze millions of claims and authorization records to monitor utilization, medical costs, and savings. I built more than 30 Power BI dashboards for leadership and cut manual reporting time by 40% with automated SQL reports.</p>
+            <ul class="timeline-tags"><li>Snowflake</li><li>Teradata</li><li>Power BI</li><li>SQL</li></ul>
+          </div>
+        </div>
 
         <div class="timeline-item">
           <div class="timeline-meta">
-            <span class="timeline-date">Mar 2025 — Present</span>
+            <span class="timeline-date">Apr 2025 — Jul 2026</span>
             <span class="timeline-location">Remote</span>
           </div>
           <div class="timeline-content">
@@ -89,9 +74,9 @@
             <span class="timeline-location">Salt Lake City, UT</span>
           </div>
           <div class="timeline-content">
-            <h3>Full-Stack Engineering Analyst</h3>
+            <h3>Full-Stack Software Engineer, Asset Management</h3>
             <p class="timeline-company"><span class="company-badge">GS</span>Goldman Sachs</p>
-            <p class="timeline-desc">Designed and maintained 25+ scalable applications monitoring $445bn+ in alternative assets within the Asset Management division. Built front-end solutions using Angular and TypeScript in an Agile Scrum structure, implemented ML anomaly detection models, and managed two summer interns through a fully deployed data visualization application.</p>
+            <p class="timeline-desc">Built software to monitor private equity and public investments in the Asset Management division. Designed and maintained 25+ applications tracking $445B+ in alternative assets. Built front-end solutions using Angular and TypeScript in an Agile Scrum structure, implemented ML anomaly detection models, and managed two summer interns through a fully deployed data visualization application.</p>
             <ul class="timeline-tags">
               <li>Angular</li>
               <li>TypeScript</li>
@@ -195,13 +180,6 @@
         <a href="Cheyenne_Kim_Resume.pdf" class="btn" target="_blank" rel="noopener">Download Résumé</a>
       </div>
 
-    </div>
-  </section>
 
-  <footer>
-    <p>© 2026 Cheyenne Kim</p>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
-</html>
+</template>
+</body></html>
