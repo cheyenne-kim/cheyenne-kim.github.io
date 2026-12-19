@@ -29,7 +29,7 @@ const projects=`<div class="list">
 <a href="https://cascadefitnessproject.github.io">Cascade Fitness Project ↗</a>
 <button data-app="Data Lab">Data Lab →</button><button data-app="Films">Film archive →</button></div>`;
 const content={
- Welcome:'<button class="pug" aria-label="Wake the pug">'+pug+'</button><div class="slate">'+camera+'</div><h1>Cheyenne Kim</h1><p style="text-wrap: balance">I build software and tell stories with data, film and photography.</p><button class="action" data-app="Projects">Explore projects →</button><button class="action secondary" data-app="About me">About me</button><div class="leader" aria-hidden="true"></div>',
+ Welcome:'<div class="welcome-art"><button class="pug" aria-label="Wake the pug">'+pug+'</button><div class="slate">'+camera+'</div></div><h1>Cheyenne Kim</h1><p style="text-wrap: balance">I build software and tell stories with data, film and photography.</p><button class="action" data-app="Projects">Explore projects →</button><button class="action secondary" data-app="About me">About me</button><div class="leader" aria-hidden="true"></div>',
  'About me':personalPage(),
  Bookshelf:'',
  Projects:projects,

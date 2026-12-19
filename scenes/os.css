@@ -350,3 +350,12 @@ section[data-name="Data Lab"]{width:min(1020px,92vw)}
  [data-name="Bookshelf"] .content{padding:12px}
  [data-name="Bookshelf"] .filters button{font-size:17px;padding:6px}
 }
+
+
+/* Keep the pug inside the welcome window on portrait phones. */
+@media (orientation:portrait) and (max-width:760px){
+ .welcome-art{display:flex;align-items:flex-end;justify-content:center;gap:4%;margin-bottom:1dvh}
+ .welcome-art .slate{margin:0;width:46%}
+ .welcome-art .pug{display:block;position:relative;inset:auto;transform:none;order:1;width:clamp(76px,23vw,115px);min-height:44px}
+ .welcome-art .pug:after{top:-12px}
+}
