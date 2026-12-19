@@ -357,3 +357,16 @@ section[data-name="Data Lab"]{width:min(1020px,92vw)}
  .welcome-art .pug{display:block;width:min(24%,104px,18dvh)}
  .max .welcome-art .pug{position:relative;inset:auto;transform:none;margin:18px auto 0}
 }
+
+/* Airbnb Compass screenshot tour */
+.compass{grid-column:1/-1;padding:clamp(12px,2vw,24px)}
+.compass-layout{display:grid;grid-template-columns:2fr 3fr;gap:24px;align-items:start}
+.compass figure{margin:10px 0 0;min-width:0}
+.compass-frame{position:relative;overflow:hidden;aspect-ratio:1.47;border:2px solid var(--ink);border-radius:5px;background:#f3f6fa}
+.compass-frame img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
+.compass figcaption{font:15px/1.45 system-ui,sans-serif;margin-top:10px}
+.compass-choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.compass-choices button{border:1px solid;border-radius:4px;padding:6px 9px;font-size:19px}
+.compass-choices button:hover{background:#f9d9d4}
+.compass-choices button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media(max-width:850px){.compass-layout{grid-template-columns:1fr;gap:4px}}

@@ -164,6 +164,22 @@ catalog.innerHTML=`
       <!-- Web Apps -->
       <div class="tab-panel" id="tab-web">
         <div class="web-project-grid">
+          <article class="web-project-card compass">
+            <div class="web-project-top"><span>CIS 5500 · Team project</span><span>Screenshot tour</span></div>
+            <h2>Airbnb Compass</h2>
+            <div class="compass-layout">
+              <div>
+                <p><strong>Is a higher nightly rate worth it?</strong></p>
+                <p>My team built Airbnb Compass to help travelers compare a stay with nearby alternatives. We analyzed more than 250,000 listings and 5 million reviews across 10 cities, connecting nightly prices with guest ratings and host performance.</p>
+                <ul class="web-project-tags"><li>React</li><li>SQL</li><li>React Leaflet</li></ul>
+                <div class="compass-choices" role="group" aria-label="Choose a screenshot"></div>
+              </div>
+              <figure aria-live="polite">
+                <div class="compass-frame"><img src="scenes/compass-slide.png" loading="lazy" alt=""></div>
+                <figcaption></figcaption>
+              </figure>
+            </div>
+          </article>
 
           <article class="web-project-card">
             <div class="web-project-top">
@@ -362,8 +378,36 @@ const webStudies=[
  ['How do you keep nine periods of history in context?','I organized timelines, vocabulary and practice questions by period so students can move from an event to its wider context.',
   'Explore the timeline',['1754','1800','1848'],['French and Indian War begins','Jefferson wins the presidential election','Seneca Falls Convention']]
 ];
+// Frame each screenshot directly from the supplied 1280 × 720 slide.
+// Coordinates are the top left corner, width, height and rotation in degrees.
+const compassViews=[
+ ['Overview',25,202,564,387,0,'The home page brings neighborhood comparisons, host analysis, market discovery and listing search together.'],
+ ['Neighborhoods',954,63,297,204,5.5,'Compare nightly prices and guest ratings across neighborhoods to see where highly rated stays cost less.'],
+ ['Hosts',681,269.2,240,175,7.25,'Compare Superhosts with other hosts, then explore individual host profiles and their guest reviews.'],
+ ['Discovery',654,65,262,197,-5.9,'The dashboard highlights overlooked stays and listings gaining attention from recent guest reviews.'],
+ ['Search',916,336,297,203,-8.5,'Narrow the results by city, neighborhood, room type and nightly budget, then compare matching listings.']
+];
+function setupCompass(card){
+ const choices=card.querySelector('.compass-choices');
+ const image=card.querySelector('img');
+ compassViews.forEach(([name,x,y,width,height,angle,caption],i)=>{
+  const button=document.createElement('button');
+  button.textContent=String(i+1).padStart(2,'0')+'  '+name;
+  button.onclick=()=>{
+   for(const item of choices.children)item.setAttribute('aria-pressed',item===button);
+   image.parentElement.style.aspectRatio=width+' / '+height;
+   image.alt='Airbnb Compass – '+name;
+   image.style.width=128000/width+'%';
+   image.style.transform='rotate('+(-angle)+'deg) translate('+(-100*x/1280)+'%,'+(-100*y/720)+'%)';
+   card.querySelector('figcaption').textContent=caption;
+  };
+  choices.append(button);
+ });
+ choices.firstElementChild.click();
+}
 function setupStudies(body){
- body.querySelectorAll('.web-project-card').forEach((card,i)=>{
+ setupCompass(body.querySelector('.compass'));
+ body.querySelectorAll('.web-project-card:not(.compass)').forEach((card,i)=>{
   const [question,approach,title,choices,replies]=webStudies[i];
   const demo=document.createElement('div');
   demo.className='demo demo-'+i;
